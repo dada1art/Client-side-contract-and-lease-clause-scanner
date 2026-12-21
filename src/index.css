@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --color-paper: #f4efe6;
+  --color-paper-2: #ebe4d6;
+  --color-ink: #1c1915;
+  --color-ink-soft: #5c564c;
+  --color-line: #d9d0c1;
+  --color-card: #fbf8f2;
+  --color-accent: #9a4318;
+  --color-accent-2: #1f4d3a;
+  --color-high: #9b2c2c;
+  --color-high-bg: #f8e8e4;
+  --color-medium: #9a5b12;
+  --color-medium-bg: #f8eedc;
+  --color-low: #3f6212;
+  --color-low-bg: #eaf1dc;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(154, 67, 24, 0.08), transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, rgba(31, 77, 58, 0.08), transparent 50%),
+    var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #e7c7b4;
+}
+
+.mark-flag {
+  background: #f3d7c4;
+  box-shadow: inset 0 -1px 0 rgba(154, 67, 24, 0.35);
+}
+
+.mark-flag-active {
+  background: #efc09a;
+  outline: 2px solid #9a4318;
+  outline-offset: 1px;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-block {
+    break-inside: avoid;
+  }
+
+  .print-stack {
+    display: block !important;
+  }
+}
